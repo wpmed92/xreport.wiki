@@ -1,1 +1,1 @@
-Welcome to the xreport wiki!
+Welcome to the XReport wiki!

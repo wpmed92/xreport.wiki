@@ -106,6 +106,15 @@ For calculation outputs use the calculated field.
 
 ## Reporting
 
+When you click on an existing template, it will open in reporting mode. It means that you can't modify the template, you can only fill the form, and copy the output.
+
+<img src="https://github.com/wpmed92/xreport/blob/master/assets/report_output.png" alt="Reporting" width="800"/>
+
+Clicking on the topmost button in the buttongroup makes the template toggle between reporting and output mode. The button below that copies the content of the report to clipboard, so that it can be inserted to a HIS or any other place. The report format was chosen to be simple so that it can be pasted into other systems with the layout remaining intact.
+Clicking on the green plus button you can start another report: the form's values will be reset.
+You can share a template by clicking on the blue share icon. This will put the link of the template (not the report!) to the clipboard so you can share it with fellow radiologists.
+
+
 
 
 

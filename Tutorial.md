@@ -1,20 +1,22 @@
 # How to use XReport
 
-## Creating a new template
+The purpose of this tutorial is to show how to build templates, use FormScript, and report in XReport.
+
+## Build templates
 
 To add a new template click on the card with the plus icon. This will navigate you to the editor page, and you can start working on your template.
 
-![Add new template](https://github.com/wpmed92/xreport/blob/master/assets/adding_new_template.png)
+<img src="https://github.com/wpmed92/xreport/blob/master/assets/adding_new_template.png" alt="Add new template" width="400"/>
 
-After you're on the editor screen, you can start with adding a name to your template. Type the name in the input field on top of the form.
+When you're on the editor screen you can start with adding a name to your template. Type the name in the input field on top of the form, then start adding components. After you finished building the template, click on the green accept button, or discard the template with the red button.
 
-![Add new template](https://github.com/wpmed92/xreport/blob/master/assets/enter_title.png)
+<img src="https://github.com/wpmed92/xreport/blob/master/assets/enter_title.png" alt="Enter title" width="800"/>
 
-## Your first component
+### Your first component
 
 By clicking on the "plus" button on the bottom of the form, a drop-down menu will open with all the form elements you can choose from.
 
-![Choose a component](https://github.com/wpmed92/xreport/blob/master/assets/choose_a_component.png)
+<img src="https://github.com/wpmed92/xreport/blob/master/assets/choose_a_component.png" alt="Choose a component" width="400"/>
 
 * Text field: simple text input, allows any alphanumerical characters
 * Plain text: non-editable text, can be used to show additional information about a question
@@ -31,13 +33,13 @@ By clicking on the "plus" button on the bottom of the form, a drop-down menu wil
 * Rating scale: tabular input format, see details later in the tutorial
 * Image: provided an url, it will show the image
 
-## Editing a field
+### Editing a field
 
 To edit or delete a component bring your cursor over it. A pencil and a minus icon will show. Click on the pencil to edit, and on the minus icon to delete the field.
 
-![Edit or delete field](https://github.com/wpmed92/xreport/blob/master/assets/editing_a_field.png)
+<img src="https://github.com/wpmed92/xreport/blob/master/assets/editing_a_field.png" alt="Edit or delete field" width="800"/>
 
-## Single and multiple choice fields
+### Single and multiple choice fields
 
 The following properties are editable:
 
@@ -47,9 +49,9 @@ The following properties are editable:
 
 After your modifications click on "Save", then on the "X" icon in the top-right corner of the field editor.
 
-![Single choice field](https://github.com/wpmed92/xreport/blob/master/assets/single_choice_editing.png)
+<img src="https://github.com/wpmed92/xreport/blob/master/assets/single_choice_editing.png" alt="Single choice field" width="600"/>
 
-## Rating scale
+### Rating scale
 
 Rating scales show inputs in tabular format. You can use them to add a grading system, or simply to group questions that logically belong together.
 
@@ -61,7 +63,49 @@ The following properties are editable:
 * Values (scores): these are the scores associated to each column
 * Parameters: these are the names of the rows, or you can think of these as the questions the user wants to ask
 
-![Rating scale](https://github.com/wpmed92/xreport/blob/master/assets/table_editing.png)
+<img src="https://github.com/wpmed92/xreport/blob/master/assets/table_editing.png" alt="Rating scale" width="600"/>
+
+## FormScript
+
+You can attach small code snipets to the templates to make them dynamic. To go to script editing click on the button in the top right corner of the form.
+
+<img src="https://github.com/wpmed92/xreport/blob/master/assets/script_editing.png" alt="FormScript" width="200"/>
+
+After clicking on the button the editor window is shown.
+
+<img src="https://github.com/wpmed92/xreport/blob/master/assets/form_script.png" alt="FormScript" width="600"/>
+
+### If statement
+
+The conditional part of the statement has an XReport form element on the left side, and a value on the right side. The value can either be a string or a number.
+The body of the statement contains a list of statements, other than if statement.
+The else part is automatically generated behind the scenes. In the example above, the else part would be `otherField.hide()`.
+
+```JavaScript
+if inputField == "value" {
+  otherField.show();
+}
+```
+
+### Function call
+
+In FormScript you can only call predfined functions. Every XReport form element has a `.show()` and a `.hide()` method. There are also element specific methods:
+
+* Single choice, multiple choice, dropdown fields: `checkOption()`, `uncheckOption()`, `showOption()`, `hideOption()`
+* Rating scale: `.sum()`, `.min()`, `.max()` 
+
+The function calls can be defined and modified by the developer.
+
+### Assigment
+
+In FormScript it's very simple to add numerical fields and assign the value to another field:
+
+`calcOutput = input1 + input2`
+
+For calculation outputs use the calculated field.
+
+## Reporting
+
 
 
 
